@@ -1472,9 +1472,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'After School Program Market',
+      market_name: 'Floating Hotels Market',
       market_type: 'Market Analysis',
-      industry: 'Healthcare & Pharmaceuticals',
+      industry: 'Hospitality & Tourism',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,

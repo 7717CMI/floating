@@ -4,85 +4,101 @@ const path = require('path');
 // Years: 2021-2033
 const years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
 
-// US-only geography (no regions)
-const geography = "U.S.";
+// Japan-only geography (no regions)
+const geography = "Japan";
 
 // New segment definitions with market share splits
 const segmentTypes = {
-  "By Program Type": {
-    "STEM & STEAM Enrichment": 0.20,
-    "Coding & Computational Thinking": 0.18,
-    "Reading, Writing & Language Development": 0.15,
-    "Social & Emotional Learning (SEL)": 0.12,
-    "Critical Thinking & Creativity Programs": 0.10,
-    "21st-Century Skills & Innovation Labs": 0.10,
-    "Environmental & Sustainability Education": 0.08,
-    "Others (Leadership & Collaboration Skills, Cultural & Global Awareness, etc.)": 0.07
+  "By Floating Hotel Format / Business Model": {
+    "Moored Yacht Hotels": 0.20,
+    "Moored Ship / Vessel Conversion Hotels": 0.18,
+    "Floating Resort Platforms": 0.17,
+    "Houseboat Hotels": 0.18,
+    "Hotel Barges / River Floating Hotels": 0.15,
+    "Workforce / Contract Floatels": 0.12
   },
-  "By Age Group": {
-    "Early Childhood Education (ECE) (Ages 3 to 5)": 0.12,
-    "Lower Primary (Grades K to 3 / Ages 5 to 8)": 0.22,
-    "Upper Primary (Grades 4 to 6 / Ages 9 to 11)": 0.25,
-    "Lower Secondary / Middle School (Grades 7 to 9 / Ages 12 to 14)": 0.23,
-    "Upper Secondary / High School (Grades 10 to 12 / Ages 15 to 18)": 0.18
+  "By Primary Customer Segment": {
+    "Leisure FIT Travelers": 0.22,
+    "Luxury Experience Travelers": 0.18,
+    "Corporate / MICE Guests": 0.16,
+    "Tour Group / Package Travelers": 0.18,
+    "Extended-Stay Guests": 0.14,
+    "Workforce / Institutional Guests": 0.12
   },
-  "By Delivery Model": {
-    "School-Integrated Programs": 0.30,
-    "Community Learning Centers": 0.20,
-    "Private Learning & Tutoring Centers": 0.18,
-    "Online / Digital Learning Platforms": 0.17,
-    "Blended / Hybrid Models": 0.15
+  "By Revenue / Booking Model": {
+    "Direct Room Revenue Model": 0.22,
+    "OTA-Led Booking Model": 0.20,
+    "Tour Operator / Package Model": 0.18,
+    "Corporate Contract Model": 0.15,
+    "Charter / Full Buyout Model": 0.13,
+    "Long-Term Block Booking / Lease Model": 0.12
   },
-  "By End User": {
-    "Primary / Elementary School Students": 0.35,
-    "Middle School Students": 0.28,
-    "High School Students": 0.25,
-    "Students with Special Educational Needs (SEN)": 0.12
+  "By Price Positioning": {
+    "Economy": 0.12,
+    "Midscale": 0.16,
+    "Upper Midscale": 0.18,
+    "Upscale": 0.22,
+    "Luxury": 0.20,
+    "Ultra-Luxury": 0.12
+  },
+  "By Stay Duration": {
+    "Short Stay (1–2 Nights)": 0.30,
+    "Medium Stay (3–6 Nights)": 0.35,
+    "Extended Stay (7+ Nights)": 0.22,
+    "Long-Term Contract Stay": 0.13
   }
 };
 
-// US base value (USD Million) for 2021
-const baseValue = 450;
+// Japan base value (USD Million) for 2021
+const baseValue = 320;
 
-// Growth rate (CAGR) for US
-const growthRate = 0.125;
+// Growth rate (CAGR) for Japan
+const growthRate = 0.105;
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Program Type": {
-    "STEM & STEAM Enrichment": 1.15,
-    "Coding & Computational Thinking": 1.25,
-    "Reading, Writing & Language Development": 0.90,
-    "Social & Emotional Learning (SEL)": 1.10,
-    "Critical Thinking & Creativity Programs": 1.05,
-    "21st-Century Skills & Innovation Labs": 1.20,
-    "Environmental & Sustainability Education": 1.08,
-    "Others (Leadership & Collaboration Skills, Cultural & Global Awareness, etc.)": 0.95
+  "By Floating Hotel Format / Business Model": {
+    "Moored Yacht Hotels": 1.10,
+    "Moored Ship / Vessel Conversion Hotels": 1.05,
+    "Floating Resort Platforms": 1.20,
+    "Houseboat Hotels": 0.95,
+    "Hotel Barges / River Floating Hotels": 0.90,
+    "Workforce / Contract Floatels": 1.15
   },
-  "By Age Group": {
-    "Early Childhood Education (ECE) (Ages 3 to 5)": 0.95,
-    "Lower Primary (Grades K to 3 / Ages 5 to 8)": 1.02,
-    "Upper Primary (Grades 4 to 6 / Ages 9 to 11)": 1.05,
-    "Lower Secondary / Middle School (Grades 7 to 9 / Ages 12 to 14)": 1.08,
-    "Upper Secondary / High School (Grades 10 to 12 / Ages 15 to 18)": 1.12
+  "By Primary Customer Segment": {
+    "Leisure FIT Travelers": 1.08,
+    "Luxury Experience Travelers": 1.18,
+    "Corporate / MICE Guests": 1.05,
+    "Tour Group / Package Travelers": 0.95,
+    "Extended-Stay Guests": 1.10,
+    "Workforce / Institutional Guests": 1.00
   },
-  "By Delivery Model": {
-    "School-Integrated Programs": 0.95,
-    "Community Learning Centers": 1.00,
-    "Private Learning & Tutoring Centers": 1.05,
-    "Online / Digital Learning Platforms": 1.30,
-    "Blended / Hybrid Models": 1.18
+  "By Revenue / Booking Model": {
+    "Direct Room Revenue Model": 1.05,
+    "OTA-Led Booking Model": 1.25,
+    "Tour Operator / Package Model": 0.95,
+    "Corporate Contract Model": 1.00,
+    "Charter / Full Buyout Model": 1.12,
+    "Long-Term Block Booking / Lease Model": 1.08
   },
-  "By End User": {
-    "Primary / Elementary School Students": 1.00,
-    "Middle School Students": 1.05,
-    "High School Students": 1.08,
-    "Students with Special Educational Needs (SEN)": 1.15
+  "By Price Positioning": {
+    "Economy": 0.85,
+    "Midscale": 0.95,
+    "Upper Midscale": 1.05,
+    "Upscale": 1.10,
+    "Luxury": 1.18,
+    "Ultra-Luxury": 1.25
+  },
+  "By Stay Duration": {
+    "Short Stay (1–2 Nights)": 0.92,
+    "Medium Stay (3–6 Nights)": 1.05,
+    "Extended Stay (7+ Nights)": 1.15,
+    "Long-Term Contract Stay": 1.10
   }
 };
 
-// Volume multiplier: units per USD Million (enrollment units per $1M for education programs)
-const volumePerMillionUSD = 1200;
+// Volume multiplier: units per USD Million (room nights per $1M for floating hotels)
+const volumePerMillionUSD = 800;
 
 // Seeded pseudo-random for reproducibility
 let seed = 42;
@@ -117,15 +133,15 @@ function generateData(isVolume) {
   const data = {};
   const roundFn = isVolume ? roundToInt : roundTo1;
   const multiplier = isVolume ? volumePerMillionUSD : 1;
-  const usBase = baseValue * multiplier;
+  const japanBase = baseValue * multiplier;
 
-  // Generate US-only data
+  // Generate Japan-only data
   data[geography] = {};
   for (const [segType, segments] of Object.entries(segmentTypes)) {
     data[geography][segType] = {};
     for (const [segName, share] of Object.entries(segments)) {
       const segGrowth = growthRate * segmentGrowthMultipliers[segType][segName];
-      const segBase = usBase * share;
+      const segBase = japanBase * share;
       data[geography][segType][segName] = generateTimeSeries(segBase, segGrowth, roundFn);
     }
   }
@@ -146,5 +162,5 @@ fs.writeFileSync(path.join(outDir, 'volume.json'), JSON.stringify(volumeData, nu
 
 console.log('Generated value.json and volume.json successfully');
 console.log('Geographies:', Object.keys(valueData));
-console.log('Segment types:', Object.keys(valueData['U.S.']));
-console.log('Sample - U.S., By Program Type:', JSON.stringify(valueData['U.S.']['By Program Type'], null, 2));
+console.log('Segment types:', Object.keys(valueData['Japan']));
+console.log('Sample - Japan, By Floating Hotel Format / Business Model:', JSON.stringify(valueData['Japan']['By Floating Hotel Format / Business Model'], null, 2));

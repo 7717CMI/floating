@@ -204,7 +204,7 @@ export default function DashboardPage() {
                 Coherent Dashboard
               </h1>
               <h2 className="text-sm text-black">
-                {dashboardName || 'U.S. After School Program Market'}
+                {dashboardName || 'Japan Floating Hotels Market'}
               </h2>
             </div>
           </div>

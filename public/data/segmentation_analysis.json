@@ -1,37 +1,45 @@
 {
   "Global": {
-    "By Program Type": {
-      "STEM & STEAM Enrichment": {},
-      "Coding & Computational Thinking": {},
-      "Reading, Writing & Language Development": {},
-      "Social & Emotional Learning (SEL)": {},
-      "Critical Thinking & Creativity Programs": {},
-      "21st-Century Skills & Innovation Labs": {},
-      "Environmental & Sustainability Education": {},
-      "Others (Leadership & Collaboration Skills, Cultural & Global Awareness, etc.)": {}
+    "By Floating Hotel Format / Business Model": {
+      "Moored Yacht Hotels": {},
+      "Moored Ship / Vessel Conversion Hotels": {},
+      "Floating Resort Platforms": {},
+      "Houseboat Hotels": {},
+      "Hotel Barges / River Floating Hotels": {},
+      "Workforce / Contract Floatels": {}
     },
-    "By Age Group": {
-      "Early Childhood Education (ECE) (Ages 3 to 5)": {},
-      "Lower Primary (Grades K to 3 / Ages 5 to 8)": {},
-      "Upper Primary (Grades 4 to 6 / Ages 9 to 11)": {},
-      "Lower Secondary / Middle School (Grades 7 to 9 / Ages 12 to 14)": {},
-      "Upper Secondary / High School (Grades 10 to 12 / Ages 15 to 18)": {}
+    "By Primary Customer Segment": {
+      "Leisure FIT Travelers": {},
+      "Luxury Experience Travelers": {},
+      "Corporate / MICE Guests": {},
+      "Tour Group / Package Travelers": {},
+      "Extended-Stay Guests": {},
+      "Workforce / Institutional Guests": {}
     },
-    "By Delivery Model": {
-      "School-Integrated Programs": {},
-      "Community Learning Centers": {},
-      "Private Learning & Tutoring Centers": {},
-      "Online / Digital Learning Platforms": {},
-      "Blended / Hybrid Models": {}
+    "By Revenue / Booking Model": {
+      "Direct Room Revenue Model": {},
+      "OTA-Led Booking Model": {},
+      "Tour Operator / Package Model": {},
+      "Corporate Contract Model": {},
+      "Charter / Full Buyout Model": {},
+      "Long-Term Block Booking / Lease Model": {}
     },
-    "By End User": {
-      "Primary / Elementary School Students": {},
-      "Middle School Students": {},
-      "High School Students": {},
-      "Students with Special Educational Needs (SEN)": {}
+    "By Price Positioning": {
+      "Economy": {},
+      "Midscale": {},
+      "Upper Midscale": {},
+      "Upscale": {},
+      "Luxury": {},
+      "Ultra-Luxury": {}
+    },
+    "By Stay Duration": {
+      "Short Stay (1–2 Nights)": {},
+      "Medium Stay (3–6 Nights)": {},
+      "Extended Stay (7+ Nights)": {},
+      "Long-Term Contract Stay": {}
     },
     "By Region": {
-      "U.S.": {}
+      "Japan": {}
     }
   }
 }
